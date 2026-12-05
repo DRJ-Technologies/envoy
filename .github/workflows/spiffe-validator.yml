@@ -49,7 +49,7 @@ jobs:
       shell: bash
       run: |
         bazel --batch --output_user_root="$RUNNER_TEMP/bazel-root" \
-          --host_jvm_args=-Xmx2g test --config=gcc --jobs=4 \
+          --host_jvm_args=-Xmx2g test --config=clang --jobs=4 \
           --local_resources=cpu=4 --local_resources=memory=6144 \
           --compilation_mode=fastbuild --copt=-g0 --test_output=errors \
           //test/extensions/transport_sockets/tls/cert_validator/spiffe:spiffe_validator_test \

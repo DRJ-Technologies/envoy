@@ -30,6 +30,17 @@ jobs:
     - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
       with:
         persist-credentials: false
+    - name: Install the Clang runtime dependency
+      shell: bash
+      run: |
+        set -euo pipefail
+        # The pinned LLVM binaries link against libtinfo.so.5, provided by Ubuntu 22.04.
+        package=libtinfo5_6.3-2ubuntu0.3_amd64.deb
+        cd "$RUNNER_TEMP"
+        curl --fail --location --retry 2 --output "$package" \
+          "https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/$package"
+        printf '%s  %s\n' '4df4288404108f1a156d014e8764a064e977e34e6d44931ab60451694c03c90d' "$package" | sha256sum --check
+        sudo dpkg --install "$package"
     - name: Load native Bazel version
       shell: bash
       run: |
